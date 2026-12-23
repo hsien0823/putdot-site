@@ -89,6 +89,9 @@ box.innerHTML=`<svg viewBox="0 0 720 600" aria-hidden="true"><defs><radialGradie
 const pin=box.querySelector('i'),xy=i=>spots[i.room][2][i.cab],pos=([x,y])=>`left:${x/7.2}%;top:${y/6}%`;
 function hero(room,item){
  for(const e of box.querySelectorAll('[data-n]')){const on=+e.dataset.n===room;e.classList.toggle('on',on);if(e.tagName==='BUTTON')e.setAttribute('aria-pressed',on)}
+ // 小螢幕上靠邊的房間名稱不要跑出去
+ const s=room>=0&&box.querySelector(`button[data-n="${room}"] span`);
+ if(s){s.style.marginLeft='';const a=s.getBoundingClientRect(),b=box.getBoundingClientRect();s.style.marginLeft=Math.min(0,b.right-4-a.right)+Math.max(0,b.left+4-a.left)+'px'}
  box.querySelector('.dots').innerHTML=items.map(i=>`<b style="${pos(xy(i))}"></b>`).join('');
  pin.hidden=!item;if(item)pin.style.cssText=pos(xy(item));
 }
