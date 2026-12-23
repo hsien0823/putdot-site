@@ -1,13 +1,217 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>拍一張照，記住東西放在哪裡｜putdot</title><link rel="icon" href="/icon.svg" type="image/svg+xml"><style>
-:root{--ink:#2a2f3a;--acc:#4A5670;--bg:#F4F5F8;--dot:#E8C07A}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif}
-header{max-width:720px;margin:0 auto;padding:28px 22px 0;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-header a{color:var(--acc);text-decoration:none;font-size:15px}header a:first-child{font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px;margin-right:auto;color:var(--ink)}
-header a:first-child img{width:32px;height:32px;border-radius:8px}header a[aria-current]{text-decoration:underline;text-underline-offset:4px}
-main{max-width:720px;margin:24px auto 60px;padding:34px 28px;background:#fff;border-radius:20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-h1{font-size:28px;margin:0 0 8px}h2{font-size:19px;margin:32px 0 6px;color:var(--acc)}p,li{color:#3a4050}a{color:var(--acc)}
-.muted{color:#7a8090;font-size:14px}ul{padding-left:1.2em}.hero{text-align:center;padding:30px 0}.hero img{width:120px;height:120px;border-radius:28px;box-shadow:0 8px 24px rgba(74,86,112,.18)}
-footer{text-align:center;color:#8a90a0;font-size:13px;padding-bottom:40px}</style></head><body>
-<header><a href="/" aria-current=page><img src="/icon.svg" alt="">putdot</a><a href="/support">使用說明與支援</a><a href="/privacy">隱私權政策</a></header><main><div class="hero"><img src="/icon.svg" alt="putdot 圖示"><h1>putdot</h1><p>拍一張照，記住東西放在哪裡。<br>全家一起記、一起找，再也不用翻箱倒櫃。</p></div><h2>拍照就記好</h2><p>拍下物品，點選放在哪個房間、哪個櫃子，就記好了。</p><h2>馬上找到</h2><p>打字搜尋，立刻知道東西放在哪裡。</p><h2>家庭共享</h2><p>用 8 碼邀請碼加入同一個家，全家一起記、一起找。沒網路也能用。</p><h2>支援</h2><p><a href="/support">使用說明與支援</a>・<a href="/privacy">隱私權政策</a></p></main><footer>© 2026 Chih-Hsien Tsai</footer></body></html>
+<title>putdot: snap a photo, remember where it is</title>
+<meta name="description" content="putdot is an iPhone and iPad app that remembers where things are kept at home. Take a photo, tap a cabinet, and search for it later to see the exact room and spot.">
+<meta name="apple-itunes-app" content="app-id=6844367677">
+<meta name="theme-color" content="#F4F5F8">
+<link rel="canonical" href="https://putdot.tw/">
+<link rel="alternate" hreflang="en" href="https://putdot.tw/">
+<link rel="alternate" hreflang="zh-Hant" href="https://putdot.tw/zh/">
+<link rel="alternate" hreflang="x-default" href="https://putdot.tw/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://putdot.tw/">
+<meta property="og:title" content="putdot: snap a photo, remember where it is">
+<meta property="og:description" content="Take a photo and tap a cabinet. Search later to see the exact room and spot.">
+<meta property="og:image" content="https://putdot.tw/img/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--ink:#252b38;--soft:#565e70;--room:#4A5670;--mid:#76819A;--pale:#D5D9E1;--wall:#F4F5F8;--dot:#E8C07A}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.75 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+h1,h2,h3{line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:22px}
+:focus-visible{outline:3px solid var(--dot);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(20px,3vw)}
+.keep{display:inline-block}
+
+header{display:flex;align-items:center;gap:4px 26px;padding-block:14px}
+header a{text-decoration:none;font-size:16px;line-height:44px}
+header a:hover{text-decoration:underline}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:21px;font-weight:700}
+.brand img{width:44px;height:44px;margin-left:-8px}
+
+/* 首屏就是 App 圖示：三個房間，中間的縫是牆，金色圓點是東西的位置 */
+.house{display:grid;gap:14px;grid-template:"search phone" auto "main phone" 1fr/1.55fr 1fr}
+.house>*{border-radius:22px;position:relative;overflow:hidden}
+.main{grid-area:main;background:var(--room);color:#fff;padding:clamp(32px,5vw,72px);padding-bottom:clamp(36px,5vw,64px);border-bottom-left-radius:56px;display:flex;flex-direction:column;justify-content:center}
+.main h1{font-size:clamp(36px,5vw,64px);line-height:1.2}
+.main p{margin:20px 0 32px;max-width:27em;font-size:18px;color:#e6e9f0}
+.main small{display:block;margin-top:14px;font-size:15px;color:#d5dae5}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:16px;background:var(--dot);color:#252b38;font-size:18px;font-weight:700;line-height:1.35;text-align:center;text-decoration:none;align-self:flex-start}
+.cta:hover{background:#f0cd8d}
+.look{grid-area:search;background:var(--mid);border-top-left-radius:56px;padding:26px clamp(32px,5vw,72px);display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;color:#fff}
+.field{display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:14px;padding:10px 26px 10px 16px;font-weight:600}
+.field svg{width:20px;color:var(--soft)}
+.at{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600}
+.at::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--dot)}
+.show{grid-area:phone;background:var(--pale);border-radius:22px 56px 56px 22px;padding:48px 32px 0;min-height:max(560px,min(740px,58vw))}
+.phone{border:9px solid #1d222d;border-radius:46px;overflow:hidden;background:#fff}
+.phone img{width:100%}
+.show .phone{position:absolute;top:48px;left:0;right:0;width:min(330px,100% - 44px);margin:auto}
+
+section{padding-top:clamp(72px,9vw,128px)}
+.lead{margin-top:12px;max-width:36em;color:var(--soft);font-size:18px}
+.steps{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.steps li{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.steps li:first-child{border-bottom-left-radius:56px}.steps li:last-child{border-bottom-right-radius:56px}
+.steps li>div{padding:26px 24px 30px}
+.steps b{display:block;color:var(--room);font-size:15px}
+.steps h3{margin:2px 0 8px}
+.steps p{color:var(--soft);font-size:16px}
+.steps figure{margin:0;padding:26px 24px 0;background:var(--pale);height:440px;overflow:hidden}
+.steps li:last-child figure{background:var(--room)}
+.steps .phone{border-width:7px;border-radius:34px;max-width:270px;margin:auto}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px}
+.pair article{border-radius:22px;padding:clamp(28px,4vw,52px);padding-bottom:0;overflow:hidden;display:flex;flex-direction:column}
+.pair article:first-child{background:var(--pale);border-top-left-radius:56px}
+.pair article:last-child{background:var(--mid);color:#fff;border-top-right-radius:56px}
+.pair h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:12px}
+.pair ol{margin:0 0 36px;padding-left:1.4em}
+.pair li{padding-left:4px;margin-top:6px}
+.pair .phone{width:min(320px,100%);margin:auto auto 0;height:470px;border-bottom:0;border-radius:46px 46px 0 0}
+
+.more{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 36px;margin-top:56px}
+.more dt{font-weight:700;font-size:18px}.more dd{color:var(--soft);font-size:16px}
+
+.plans{display:grid;grid-template-columns:1fr 1.55fr;gap:14px;margin-top:44px}
+.plans article{border-radius:22px;padding:clamp(28px,4vw,48px);background:#fff}
+.plans article:first-child{border-bottom-left-radius:56px}
+.plans article:last-child{background:var(--room);color:#fff;border-bottom-right-radius:56px}
+.plans strong{display:block;font-size:clamp(36px,4.4vw,52px);line-height:1.25;margin:6px 0 14px}
+.plans strong small{font-size:18px;font-weight:500}
+.plans ul{padding-left:1.2em}.plans li{margin-top:4px}
+.plans p{margin-top:18px;font-size:15px;color:#d5dae5}
+
+.faq{display:grid;grid-template-columns:1fr 1.55fr;gap:32px 48px}
+.faq .lead a{color:var(--room)}
+details{border-top:1px solid #cbd0da}details:last-child{border-bottom:1px solid #cbd0da}
+summary{cursor:pointer;list-style:none;padding:17px 0;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;margin:8px 6px 0 0;border:solid var(--room);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+details p{padding-bottom:20px;color:var(--soft);max-width:38em}
+
+.end{margin-top:clamp(72px,9vw,128px);background:var(--room);color:#fff}
+.end .wrap{padding-block:clamp(52px,6vw,84px) 34px}
+.end .go{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+.end .cta{align-self:auto}
+footer{margin-top:clamp(48px,6vw,80px);display:flex;flex-wrap:wrap;gap:0 26px;font-size:15px;line-height:44px;color:#d5dae5}
+footer span{margin-left:auto}
+
+@media(max-width:1020px){.steps,.more{grid-template-columns:1fr 1fr}
+.steps li{border-radius:22px!important}.show{padding-inline:22px}}
+@media(max-width:760px){
+header a:not(.brand):not(.dl):not(.lang){display:none}
+.house{grid-template:"main" auto "search" auto "phone" auto/1fr;gap:10px}
+.main{border-radius:44px 22px 22px 22px}.look{border-radius:22px;padding-block:22px}
+.show{border-radius:22px 22px 44px 44px;height:560px;min-height:0;padding-top:34px}
+.pair,.plans,.faq{grid-template-columns:1fr}.pair,.plans{gap:10px}
+.pair article,.plans article{border-radius:22px!important}
+footer span{margin-left:0;width:100%}}
+@media(max-width:600px){.steps,.more{grid-template-columns:1fr}.steps{gap:10px}.steps figure{height:400px}.more{gap:20px}
+.main .cta,.end .cta{align-self:stretch;width:100%;padding-inline:14px}.main{padding-inline:24px}.look{padding-inline:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="/"><img src="/icon.svg" alt="" width="44" height="44">putdot</a>
+  <a href="#how">How to use</a><a href="#plans">Plans</a><a href="#faq">FAQ</a>
+  <a class="lang" href="/zh/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+  <a class="dl" href="https://apps.apple.com/app/putdot/id6844367677">Get the app</a>
+</header>
+
+<main>
+<div class="wrap house">
+  <div class="main">
+    <h1>Snap a photo. Remember where it is.</h1>
+    <p>putdot keeps track of which room and which cabinet everything at home lives in. When you need something, search for it instead of digging through every drawer.</p>
+    <a class="cta" href="https://apps.apple.com/app/putdot/id6844367677">Get it free on the App Store</a>
+    <small>For iPhone and iPad. No sign-up needed to start.</small>
+  </div>
+  <div class="look" role="img" aria-label="Searching for spare keys finds them in the living room TV cabinet, left drawer">
+    <span class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>Spare keys</span>
+    <span class="at">TV cabinet, left drawer</span>
+  </div>
+  <div class="show"><div class="phone"><img src="/img/found.webp" width="640" height="1385" alt="An item page in putdot: spare keys in the living room TV cabinet, with the living room lit up on the floor plan" fetchpriority="high"></div></div>
+</div>
+
+<section id="how" class="wrap">
+  <h2>How to use putdot</h2>
+  <p class="lead">Logging an item takes a photo and a tap. Finding it again takes a quick search.</p>
+  <ol class="steps">
+    <li><figure><div class="phone"><img loading="lazy" src="/img/record.webp" width="640" height="1385" alt="The Log screen with the camera open"></div></figure>
+      <div><b>Step 1</b><h3>Snap the item</h3><p>Open Log, point at the item and press the shutter. You can also pick a photo you already have.</p></div></li>
+    <li><figure><div class="phone"><img loading="lazy" src="/img/place.webp" width="640" height="1385" alt="Naming an item and choosing the TV cabinet"></div></figure>
+      <div><b>Step 2</b><h3>Name it, tap the cabinet</h3><p>Type what it is, choose the room and cabinet, then save. Add a detail like “left drawer” if it helps.</p></div></li>
+    <li><figure><div class="phone"><img loading="lazy" src="/img/search.webp" width="640" height="1385" alt="Searching for keys on the Items screen"></div></figure>
+      <div><b>Step 3</b><h3>Search when you need it</h3><p>Go to Items and type the name. You’ll see the photo and the place together. Forgot the name? Browse by room.</p></div></li>
+    <li><figure><div class="phone"><img loading="lazy" src="/img/found.webp" width="640" height="1385" alt="An item page with its room lit up on the floor plan"></div></figure>
+      <div><b>Step 4</b><h3>Go and get it</h3><p>Open the item and the floor plan lights up its room. If you move it later, tap Move / Edit to update the place.</p></div></li>
+  </ol>
+</section>
+
+<section class="wrap">
+  <h2>Set it up like your own home</h2>
+  <div class="pair">
+    <article>
+      <h3>Draw your floor plan</h3>
+      <ol><li>Go to My Home and tap Floor plan.</li><li>Tap “Arrange my floor plan”, then use a photo of your plan as the background or draw each room with your finger.</li><li>Tap any room to see its cabinets and what’s inside.</li></ol>
+      <div class="phone"><img loading="lazy" src="/img/plan.webp" width="640" height="1385" alt="The My Home screen with the floor plan open, showing how many items are in each room"></div>
+    </article>
+    <article>
+      <h3>Share it with your family</h3>
+      <ol><li>At the bottom of My Home, tap Family Sharing and create your home.</li><li>Send the 8-character invite code to your family.</li><li>They enter the code in the same place. From then on, everyone can find what anyone put away.</li></ol>
+      <div class="phone"><img loading="lazy" src="/img/family.webp" width="640" height="1385" alt="The Family Sharing screen with an invite code and the phones in the home"></div>
+    </article>
+  </div>
+  <dl class="more">
+    <div><dt>Works offline</dt><dd>Everything is saved on your phone first, then synced with your family when you’re back online.</dd></div>
+    <div><dt>QR labels for cabinets</dt><dd>Print a label, stick it on a cabinet, and scan it to see what’s inside.</dd></div>
+    <div><dt>Easy to switch phones</dt><dd>Export a backup, or sign in after joining a shared home to return to it on a new phone.</dd></div>
+    <div><dt>No ads, no tracking</dt><dd>Without Family Sharing, your items and photos stay on your phone.</dd></div>
+  </dl>
+</section>
+
+<section id="plans" class="wrap">
+  <h2>Start free, upgrade when you run out of room</h2>
+  <div class="plans">
+    <article><h3>Free</h3><strong>NT$0</strong>
+      <ul><li>Log up to 50 items</li><li>Photos, search and floor plan included</li><li>Join a home your family created</li></ul></article>
+    <article><h3>putdot Plus</h3><strong>NT$60<small> / month</small></strong>
+      <ul><li>Unlimited items</li><li>Create a home for Family Sharing</li><li>One subscription covers every phone in the home</li></ul>
+      <p>Renews monthly. Cancel anytime in Settings → Apple Account → Subscriptions on your iPhone. This is the price in Taiwan. The App Store shows the price for your region.</p></article>
+  </div>
+</section>
+
+<section id="faq" class="wrap faq">
+  <div><h2>FAQ</h2><p class="lead">Need more help? Write to <a href="mailto:sam890823@gmail.com">sam890823@gmail.com</a>, or see the <a href="/support" hreflang="zh-Hant">support page (in Chinese)</a>.</p></div>
+  <div>
+    <details open><summary>Do I need an account?</summary><p>No. Just open the app and start. If you want to get back to your home on a new phone, you can sign in with Email, Apple or Google.</p></details>
+    <details><summary>Does my family have to pay too?</summary><p>No. Once one person subscribes to Plus and creates the home, everyone else can download the free app and join with the invite code.</p></details>
+    <details><summary>Is there an Android version?</summary><p>Not at the moment. putdot is on the App Store for iPhone and iPad.</p></details>
+    <details><summary>What languages does the app support?</summary><p>12 languages, including English, Traditional and Simplified Chinese, Japanese and Korean.</p></details>
+    <details><summary>Are my photos uploaded?</summary><p>Not unless you use Family Sharing. If you do, photos are stored in the cloud and shown only to members of your home. Details are in the <a href="/privacy" hreflang="zh-Hant">privacy policy (in Chinese)</a>.</p></details>
+  </div>
+</section>
+</main>
+
+<div class="end"><div class="wrap">
+  <div class="go"><h2>Start with the thing you lose most</h2><a class="cta" href="https://apps.apple.com/app/putdot/id6844367677">Get it free on the App Store</a></div>
+  <footer><a href="/support" hreflang="zh-Hant">Support</a><a href="/privacy" hreflang="zh-Hant">Privacy policy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a><a href="/works/" hreflang="zh-Hant">putdot Works for factories</a><span>© 2026 Chih-Hsien Tsai</span></footer>
+</div></div>
+</body>
+</html>
