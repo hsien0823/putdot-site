@@ -6,7 +6,7 @@
 <title>putdot: snap a photo, remember where it is</title>
 <meta name="description" content="putdot is an iPhone and iPad app that remembers where things are kept at home. Take a photo, tap a cabinet, and search for it later to see the exact room and spot.">
 <meta name="apple-itunes-app" content="app-id=6844367677">
-<meta name="theme-color" content="#F4F5F8">
+<meta name="theme-color" content="#4A5670">
 <link rel="canonical" href="https://putdot.tw/">
 <link rel="alternate" hreflang="en" href="https://putdot.tw/">
 <link rel="alternate" hreflang="zh-Hant" href="https://putdot.tw/zh/">
@@ -39,39 +39,15 @@ header{display:flex;align-items:center;gap:4px 26px;padding-block:14px}
 header a{text-decoration:none;font-size:16px;line-height:44px}
 header a:hover{text-decoration:underline}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:21px;font-weight:700}
-.brand img{width:44px;height:44px;margin-left:-8px}
+.brand img{width:44px;height:44px;border-radius:11px}
 
-/* 首屏就是 App 圖示：三個房間，中間的縫是牆，金色圓點是東西的位置 */
-.house{display:grid;gap:14px;grid-template:"search phone" auto "main phone" 1fr/1.55fr 1fr}
-.house>*{border-radius:22px;position:relative;overflow:hidden}
-.main{grid-area:main;background:var(--room);color:#fff;padding:clamp(32px,5vw,72px);padding-bottom:clamp(36px,5vw,64px);border-bottom-left-radius:56px;display:flex;flex-direction:column;justify-content:center}
-.main h1{font-size:clamp(36px,5vw,64px);line-height:1.2}
-.main p{margin:20px 0 32px;max-width:27em;font-size:18px;color:#e6e9f0}
-.main small{display:block;margin-top:14px;font-size:15px;color:#d5dae5}
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:16px;background:var(--dot);color:#252b38;font-size:18px;font-weight:700;line-height:1.35;text-align:center;text-decoration:none;align-self:flex-start}
 .cta:hover{background:#f0cd8d}
-.look{grid-area:search;background:var(--mid);border-top-left-radius:56px;padding:26px clamp(32px,5vw,72px);display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;color:#fff}
-.field{display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:14px;padding:10px 26px 10px 16px;font-weight:600}
-.field svg{width:20px;color:var(--soft)}
-.at{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600}
-.at::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--dot)}
-.show{grid-area:phone;background:var(--pale);border-radius:22px 56px 56px 22px;padding:48px 32px 0;min-height:max(560px,min(740px,58vw))}
 .phone{border:9px solid #1d222d;border-radius:46px;overflow:hidden;background:#fff}
 .phone img{width:100%}
-.show .phone{position:absolute;top:48px;left:0;right:0;width:min(330px,100% - 44px);margin:auto}
 
 section{padding-top:clamp(72px,9vw,128px)}
 .lead{margin-top:12px;max-width:36em;color:var(--soft);font-size:18px}
-.steps{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.steps li{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
-.steps li:first-child{border-bottom-left-radius:56px}.steps li:last-child{border-bottom-right-radius:56px}
-.steps li>div{padding:26px 24px 30px}
-.steps b{display:block;color:var(--room);font-size:15px}
-.steps h3{margin:2px 0 8px}
-.steps p{color:var(--soft);font-size:16px}
-.steps figure{margin:0;padding:26px 24px 0;background:var(--pale);height:440px;overflow:hidden}
-.steps li:last-child figure{background:var(--room)}
-.steps .phone{border-width:7px;border-radius:34px;max-width:270px;margin:auto}
 
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px}
 .pair article{border-radius:22px;padding:clamp(28px,4vw,52px);padding-bottom:0;overflow:hidden;display:flex;flex-direction:column}
@@ -110,58 +86,57 @@ details p{padding-bottom:20px;color:var(--soft);max-width:38em}
 footer{margin-top:clamp(48px,6vw,80px);display:flex;flex-wrap:wrap;gap:0 26px;font-size:15px;line-height:44px;color:#d5dae5}
 footer span{margin-left:auto}
 
-@media(max-width:1020px){.steps,.more{grid-template-columns:1fr 1fr}
-.steps li{border-radius:22px!important}.show{padding-inline:22px}}
+@media(max-width:1020px){.more{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
 header a:not(.brand):not(.dl):not(.lang){display:none}
-.house{grid-template:"main" auto "search" auto "phone" auto/1fr;gap:10px}
-.main{border-radius:44px 22px 22px 22px}.look{border-radius:22px;padding-block:22px}
-.show{border-radius:22px 22px 44px 44px;height:560px;min-height:0;padding-top:34px}
 .pair,.plans,.faq{grid-template-columns:1fr}.pair,.plans{gap:10px}
 .pair article,.plans article{border-radius:22px!important}
 footer span{margin-left:0;width:100%}}
-@media(max-width:600px){.steps,.more{grid-template-columns:1fr}.steps{gap:10px}.steps figure{height:400px}.more{gap:20px}
-.main .cta,.end .cta{align-self:stretch;width:100%;padding-inline:14px}.main{padding-inline:24px}.look{padding-inline:24px}}
+@media(max-width:600px){.more{grid-template-columns:1fr}.more{gap:20px}
+.hero .cta,.end .cta{align-self:stretch;width:100%;padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 
+<link rel="stylesheet" href="/demo.css?v=1">
 </head>
 <body>
+<div class="top">
 <header class="wrap">
   <a class="brand" href="/"><img src="/icon.svg" alt="" width="44" height="44">putdot</a>
   <a href="#how">How to use</a><a href="#plans">Plans</a><a href="#faq">FAQ</a>
   <a class="lang" href="/zh/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
   <a class="dl" href="https://apps.apple.com/app/putdot/id6844367677">Get the app</a>
 </header>
-
-<main>
-<div class="wrap house">
-  <div class="main">
+<div class="wrap hero">
+  <div class="say">
     <h1>Snap a photo. Remember where it is.</h1>
     <p>putdot keeps track of which room and which cabinet everything at home lives in. When you need something, search for it instead of digging through every drawer.</p>
     <a class="cta" href="https://apps.apple.com/app/putdot/id6844367677">Get it free on the App Store</a>
     <small>For iPhone and iPad. No sign-up needed to start.</small>
+    <div class="ask"><form id="find" role="search"><label class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="q" type="search" autocomplete="off" enterkeyhint="search" maxlength="40" placeholder="Where are my…" aria-label="Search the example home"></label></form>
+    <div class="tries" id="tries"></div></div>
   </div>
-  <div class="look" role="img" aria-label="Searching for spare keys finds them in the living room TV cabinet, left drawer">
-    <span class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>Spare keys</span>
-    <span class="at">TV cabinet, left drawer</span>
+  <div class="home">
+    <div id="plan" role="group" aria-label="Example home. Tap a room to see what is inside."><noscript><img src="/img/found.webp" width="640" height="1385" alt="An item page in putdot"></noscript></div>
+    <div class="ans" id="ans"></div>
   </div>
-  <div class="show"><div class="phone"><img src="/img/found.webp" width="640" height="1385" alt="An item page in putdot: spare keys in the living room TV cabinet, with the living room lit up on the floor plan" fetchpriority="high"></div></div>
+</div>
 </div>
 
+<main>
 <section id="how" class="wrap">
-  <h2>How to use putdot</h2>
-  <p class="lead">Logging an item takes a photo and a tap. Finding it again takes a quick search.</p>
-  <ol class="steps">
-    <li><figure><div class="phone"><img loading="lazy" src="/img/record.webp" width="640" height="1385" alt="The Log screen with the camera open"></div></figure>
-      <div><b>Step 1</b><h3>Snap the item</h3><p>Open Log, point at the item and press the shutter. You can also pick a photo you already have.</p></div></li>
-    <li><figure><div class="phone"><img loading="lazy" src="/img/place.webp" width="640" height="1385" alt="Naming an item and choosing the TV cabinet"></div></figure>
-      <div><b>Step 2</b><h3>Name it, tap the cabinet</h3><p>Type what it is, choose the room and cabinet, then save. Add a detail like “left drawer” if it helps.</p></div></li>
-    <li><figure><div class="phone"><img loading="lazy" src="/img/search.webp" width="640" height="1385" alt="Searching for keys on the Items screen"></div></figure>
-      <div><b>Step 3</b><h3>Search when you need it</h3><p>Go to Items and type the name. You’ll see the photo and the place together. Forgot the name? Browse by room.</p></div></li>
-    <li><figure><div class="phone"><img loading="lazy" src="/img/found.webp" width="640" height="1385" alt="An item page with its room lit up on the floor plan"></div></figure>
-      <div><b>Step 4</b><h3>Go and get it</h3><p>Open the item and the floor plan lights up its room. If you move it later, tap Move / Edit to update the place.</p></div></li>
-  </ol>
+  <h2>Try it right here</h2>
+  <p class="lead">This phone works. Put something away, then search for it.</p>
+  <div class="try">
+    <ol class="guide">
+      <li class="on"><button type="button"><b>Step 1</b>Snap the item</button><div data-t="Snap the item"><p>Point at the item and press the shutter. In the app you can also pick a photo you already have.</p></div></li>
+      <li><button type="button"><b>Step 2</b>Name it, tap the cabinet</button><div data-t="Name it, tap the cabinet"><p>Check the name, choose the room and cabinet, then save. Add a detail like “left drawer” if it helps.</p></div></li>
+      <li><button type="button"><b>Step 3</b>Search when you need it</button><div data-t="Search when you need it"><p>Type the name to see the photo and the place together. Then tap the item to open it.</p></div></li>
+      <li><button type="button"><b>Step 4</b>Go and get it</button><div data-t="Go and get it"><p>The floor plan lights up the room. If you move the item later, tap Move / Edit to update the place.</p></div></li>
+    </ol>
+    <div class="stage"><div class="app" id="app" role="group" aria-label="putdot demo"><noscript><img src="/img/found.webp" alt=""></noscript></div>
+      <small>A simplified demo with example items. Nothing you type is saved or sent.</small></div>
+  </div>
 </section>
 
 <section class="wrap">
@@ -213,5 +188,6 @@ footer span{margin-left:0;width:100%}}
   <div class="go"><h2>Start with the thing you lose most</h2><a class="cta" href="https://apps.apple.com/app/putdot/id6844367677">Get it free on the App Store</a></div>
   <footer><a href="/support" hreflang="zh-Hant">Support</a><a href="/privacy" hreflang="zh-Hant">Privacy policy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a><a href="/works/" hreflang="zh-Hant">putdot Works for factories</a><span>© 2026 Chih-Hsien Tsai</span></footer>
 </div></div>
+<script src="/demo.js?v=1"></script>
 </body>
 </html>

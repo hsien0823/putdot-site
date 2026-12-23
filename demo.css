@@ -1,0 +1,123 @@
+/* 官網上可以操作的示範：首屏的格局圖、使用教學的手機 */
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
+.plan{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.plan button{background:#fff;color:var(--ink);border-radius:10px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:650;line-height:1.25;overflow:hidden;transition:background-color .25s,color .25s}
+.plan button small{font-weight:400;opacity:.75}
+.plan button:hover{background:#eef0f5}
+.plan button[aria-pressed=true]{background:var(--room);color:#fff}
+.plan i{position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 5px rgba(232,192,122,.35);pointer-events:none;transition:transform .55s cubic-bezier(.3,1.25,.5,1),opacity .2s}
+.plan i[hidden]{display:block;opacity:0}
+
+/* 首屏：晚上的家，找到東西的房間亮起燈 */
+.top{background:var(--room);color:#fff}
+.top header a:hover{color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:0 clamp(32px,5vw,76px);align-items:center;padding-block:clamp(16px,2.5vw,36px) clamp(56px,6vw,88px)}
+.hero h1{font-size:clamp(38px,4.7vw,62px);line-height:1.14}
+.hero .say>p{margin:18px 0 28px;font-size:18px;color:#e6e9f0;max-width:27em}
+.hero small{display:block;margin-top:12px;font-size:15px;color:#d5dae5}
+.ask{margin-top:36px}
+.ask form{max-width:440px}
+.field{display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:16px;padding:0 18px;cursor:text}
+.field svg{flex:none;width:21px;color:var(--soft)}
+.field input{border:0;outline:0;background:none;width:100%;height:56px;font-size:18px;font-weight:600}
+.field input::placeholder{color:#646c7e;font-weight:500}
+.field:focus-within{outline:3px solid var(--dot);outline-offset:3px}
+.tries{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tries button{min-height:44px;padding:0 16px;border-radius:12px;background:#5d6985;font-size:16px;font-weight:600}
+.tries button:hover{background:#6b7793}
+.home{width:100%;max-width:680px;margin-inline:auto}
+#plan{position:relative}
+#plan::before{content:"";position:absolute;inset:3% -1.6% -2.6% 2.2%;border-radius:26px;background:#38425a}
+#plan svg{display:block;width:100%;position:relative}
+.wall,.door,.hall{fill:#dfe3eb}.hall,.door{fill:#59657f}
+.room{--f:#59657f;--a:#8f9bb5;--b:#717d98;--c:#b3bccf;--g:#7f9a97;--r:#646f8b}
+.room.on{--f:#f2d49a;--a:#fffaf0;--b:#cf9f5b;--c:#fff;--g:#6f9a74;--r:#e6bd78}
+.room>*{transition:fill .5s,opacity .5s,stroke .5s}
+.f{fill:var(--f)}.a{fill:var(--a)}.b{fill:var(--b)}.c{fill:var(--c)}.g{fill:var(--g)}.r{fill:var(--r)}
+.l{fill:none;stroke:var(--b);stroke-width:2}.t{fill:none;stroke:var(--r);stroke-width:1.5}
+.lamp{opacity:0}.on .lamp{opacity:1}
+#plan button{position:absolute;border-radius:8px}
+#plan button:hover{box-shadow:inset 0 0 0 3px var(--dot)}
+#plan button span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;padding:3px 9px;border-radius:9px;background:#3f4a63;color:#fff;font-size:14px;font-weight:600;line-height:1.4;transition:background-color .5s}
+#plan button.on span{background:#252b38}
+.dots{pointer-events:none}
+.dots b,#plan i{position:absolute;border-radius:50%;pointer-events:none}
+.dots b{width:10px;height:10px;margin:-5px;background:#fff;box-shadow:0 0 0 3px rgba(37,43,56,.35)}
+#plan i{width:26px;height:26px;margin:-13px;background:#e2a23b;border:4px solid #fff;box-shadow:0 3px 10px rgba(37,43,56,.5);transition:left .7s cubic-bezier(.35,1.2,.5,1),top .7s cubic-bezier(.35,1.2,.5,1)}
+#plan i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid #e2a23b;animation:ping 2s ease-out infinite}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
+#plan i[hidden]{display:none}
+.ans{margin-top:26px;background:#fff;color:var(--ink);border-radius:20px;padding:14px 22px;min-height:92px;display:flex;align-items:center;gap:16px}
+.ans>span{font-size:42px;line-height:1}
+.ans b{display:block;font-size:20px;line-height:1.35}
+.ans p{font-size:16px;line-height:1.5;color:var(--soft)}
+.ans .in{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ans .in button{min-height:44px;padding:0 14px;border-radius:12px;background:var(--wall);font-weight:600;font-size:16px}
+.ans .in button:hover{background:var(--pale)}
+
+/* 使用教學 */
+.try{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;margin-top:44px}
+.guide{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.guide li{background:#fff;border-radius:22px;flex:1;display:flex;flex-direction:column;justify-content:center;transition:background-color .25s}
+.guide li:first-child{border-top-left-radius:56px}.guide li:last-child{border-bottom-left-radius:56px}
+.guide li button{width:100%;padding:22px 28px;border-radius:inherit;font-size:24px;font-weight:700;line-height:1.3}
+.guide b{display:block;font-size:15px;color:var(--room)}
+.guide div{display:none;padding:0 28px 26px;margin-top:-12px}
+.guide li.on{flex:1.7;background:var(--room);color:#fff}.guide li.on div{display:block}.guide li.on b{color:var(--dot)}
+.guide p{max-width:32em}
+.stage{background:var(--pale);border-radius:22px 56px 56px 22px;padding:40px 20px;display:grid;place-items:center}
+.stage>small{margin-top:16px;color:#4d5567;font-size:15px;text-align:center}
+.app{width:min(350px,100%);height:690px;border:9px solid #1d222d;border-radius:46px;overflow:hidden;background:#fbfbfc;display:flex;flex-direction:column;position:relative;font-size:16px;line-height:1.45}
+.app main,.app .scr{flex:1;overflow:auto;padding:26px 18px 14px;display:flex;flex-direction:column;gap:12px}
+.app h4{margin:0;font-size:26px;line-height:1.2}
+.app .sub{color:var(--soft);font-size:15px}
+.app nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 12px 14px;padding:5px;background:#fff;border:1px solid #e1e4ea;border-radius:18px}
+.app nav button{min-height:46px;border-radius:13px;text-align:center;font-size:15px;color:var(--soft)}
+.app nav [aria-current]{background:#e5eaf4;color:var(--room);font-weight:700}
+.shelf{position:relative;flex:1;min-height:300px;border-radius:20px;background:#b18a5f;display:grid;grid-template-columns:repeat(2,1fr);gap:0 8px;padding:10px;overflow:hidden}
+.shelf button{font-size:62px;line-height:1;display:grid;place-items:center;border-bottom:10px solid #95714a;position:relative}
+.shelf button[aria-pressed=true]::after{content:"";position:absolute;inset:8px 14px;border:3px solid #fff;border-radius:18px;box-shadow:0 0 0 3px rgba(37,43,56,.35)}
+.shut{width:70px;height:70px;border-radius:50%;background:var(--room);border:4px solid #fff;box-shadow:0 0 0 4px var(--room);margin:8px auto 10px;flex:none}
+.shut:active{transform:scale(.92)}
+.flash::before{content:"";position:absolute;inset:0;background:#fff;z-index:2;pointer-events:none;animation:fl .45s ease-out forwards}
+@keyframes fl{to{opacity:0}}
+.pic{border-radius:18px;background:#efe5d4;display:grid;place-items:center;font-size:76px;line-height:1;flex:0 0 130px}
+.app label{font-weight:700;display:block}
+.app input{width:100%;height:46px;margin-top:6px;padding:0 14px;border:1px solid #c9ced8;border-radius:13px;background:#fff;font-size:16px;font-weight:400}
+.rooms{display:flex;gap:6px;overflow-x:auto;margin-inline:-18px;padding:3px 18px;flex:none}
+.rooms button{flex:none;min-height:44px;padding:0 14px;border-radius:12px;background:#fff;border:1px solid #e1e4ea}
+.rooms [aria-pressed=true]{background:var(--room);border-color:var(--room);color:#fff}
+.cabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cabs button{min-height:50px;padding:6px 14px;border-radius:13px;background:#fff;border:1px solid #e1e4ea;font-weight:600;line-height:1.25}
+.cabs [aria-pressed=true]{border:2px solid var(--room);background:#e5eaf4}
+.save{min-height:50px;flex:none;border-radius:14px;background:var(--room);color:#fff!important;font-weight:700;text-align:center;padding:0 20px;margin-top:auto}
+.save:disabled{background:#d8dce4;color:#5b6375!important;cursor:default}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cards button{background:#fff;border:1px solid #e1e4ea;border-radius:16px;padding:8px 8px 12px;line-height:1.3;align-self:start}
+.cards span{display:grid;place-items:center;height:92px;border-radius:11px;background:#e8ecf3;font-size:48px;line-height:1;margin-bottom:8px}
+.cards b{display:block;overflow-wrap:anywhere}.cards small{color:var(--soft);font-size:14px}
+.cards .new{border-color:var(--dot);box-shadow:0 0 0 2px var(--dot)}
+.app .plan{background:#dfe3eb;padding:8px;border-radius:16px;font-size:13px}
+.app .plan button{min-height:62px;padding:4px 2px}
+.app .plan small{font-size:13px}
+.back{align-self:flex-start;min-height:44px;font-weight:600;color:var(--room)}
+.toast{position:absolute;left:16px;right:16px;bottom:92px;background:#252b38;color:#fff;border-radius:14px;padding:12px 16px;font-size:15px;text-align:center;z-index:3}
+.list{display:grid;gap:8px}
+.list button{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 12px;background:#fff;border:1px solid #e1e4ea;border-radius:13px}
+.list span{font-size:26px}.list small{display:block;color:var(--soft);font-size:14px}
+
+@media(max-width:1020px){.hero{grid-template-columns:1fr;gap:34px;padding-bottom:48px}.ask{margin-top:28px}.ask form{max-width:560px}}
+@media(max-width:760px){
+.ask form{max-width:none}.ans{margin-top:18px}
+#plan button:not(.on) span{display:none}.dots b{width:8px;height:8px;margin:-4px;box-shadow:0 0 0 2px rgba(37,43,56,.35)}
+.try{grid-template-columns:1fr;gap:10px}
+.guide{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.guide li{display:contents}
+.guide li button,.guide li:first-child button{padding:0 4px;min-height:48px;background:#fff;border-radius:14px;text-align:center;font-size:0}
+.guide li button b{font-size:15px}
+.guide li.on button{background:var(--room)}
+.guide li.on div{order:2;grid-column:1/-1;margin:0;padding:18px 20px;border-radius:18px;background:var(--room)}
+.guide div::before{content:attr(data-t);display:block;font-size:21px;font-weight:700;line-height:1.3;margin-bottom:4px}
+.stage{border-radius:22px 22px 44px 44px;padding:24px 12px}.app{height:650px}.pic{flex-basis:104px;font-size:60px}}
+@media(prefers-reduced-motion:reduce){.plan i,.plan button,.guide li,.room>*,#plan i,#plan button span{transition:none}#plan i::after{animation:none}.flash::before{animation:none;display:none}}
