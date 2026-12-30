@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://putdot.tw/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://putdot.tw/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://putdot.tw/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://putdot.tw/"/>
+  </url>
+  <url>
+    <loc>https://putdot.tw/zh/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://putdot.tw/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://putdot.tw/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://putdot.tw/"/>
+  </url>
+  <url>
+    <loc>https://putdot.tw/support</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://putdot.tw/support"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://putdot.tw/en/support"/>
+  </url>
+  <url>
+    <loc>https://putdot.tw/en/support</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://putdot.tw/support"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://putdot.tw/en/support"/>
+  </url>
+  <url>
+    <loc>https://putdot.tw/privacy</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://putdot.tw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://putdot.tw/en/privacy"/>
+  </url>
+  <url>
+    <loc>https://putdot.tw/en/privacy</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://putdot.tw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://putdot.tw/en/privacy"/>
+  </url>
+  <url>
+    <loc>https://putdot.tw/works/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://putdot.tw/works/support</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://putdot.tw/works/privacy</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+</urlset>

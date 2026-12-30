@@ -11,10 +11,10 @@ h1{font-size:28px;margin:0 0 8px}h2{font-size:19px;margin:32px 0 6px;color:var(-
 .muted{color:#7a8090;font-size:14px}ul{padding-left:1.2em}.hero{text-align:center;padding:30px 0}.hero img{width:120px;height:120px;border-radius:28px;box-shadow:0 8px 24px rgba(74,86,112,.18)}
 footer{text-align:center;color:#8a90a0;font-size:13px;padding-bottom:40px}@media(max-width:480px){header a:first-child{width:100%}}</style></head><body>
 <header><a href="/"><img src="/icon.svg" alt="">putdot</a><a href="/en/support">Support</a><a href="/en/privacy" aria-current=page>Privacy policy</a><a href="/privacy" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></header><main><h1>putdot privacy policy</h1>
-<p class="muted">Last updated: December 23, 2026. This is a translation of the <a href="/privacy" hreflang="zh-Hant">Chinese policy</a>.</p>
+<p class="muted">Last updated: December 30, 2026. This is a translation of the <a href="/privacy" hreflang="zh-Hant">Chinese policy</a>.</p>
 <p>putdot (“the app”) is developed by Chih-Hsien Tsai. We take your privacy seriously. This page explains what data the app handles.</p>
 <h2>Without signing in or using Family Sharing</h2>
-<p>All items, photos, rooms and cabinets are stored only on your phone. Nothing is sent to any server, and photos are not uploaded.</p>
+<p>All items, photos, receipts, rooms and cabinets are stored only on your phone. Nothing is sent to any server, and photos are not uploaded. Backup files and item lists (Excel, PDF) that you export are saved only where you choose.</p>
 <h2>Signing in (optional)</h2>
 <p>You do not have to sign in. Every feature works without it. You can choose to sign in with Email, Apple or Google:</p>
 <ul>
@@ -28,34 +28,38 @@ footer{text-align:center;color:#8a90a0;font-size:13px;padding-bottom:40px}@media
 <h2>Automatic backup when you are signed in</h2>
 <p>From version 1.4.2, when you are signed in the app automatically backs up the following to our cloud database (Supabase, on servers in Japan), so you can get it back after you switch phones or reinstall the app:</p>
 <ul>
-<li>The text of your items, such as names, places, notes, quantities, expiry dates, who you lent them to and where they were kept before</li>
+<li>The text of your items, such as names, places, notes, quantities, expiry dates, who you lent them to and where they were kept before. From version 1.5, this also includes the value, purchase date and warranty date you enter</li>
 <li>The names and layout of rooms and cabinets</li>
 <li>A randomly generated device code, used to know which account this phone belongs to</li>
 </ul>
-<p>Unless you use Family Sharing, photos are not uploaded and stay on your phone. Only someone signed in to your account can get the backup. You can turn backup off at any time under Account, which also deletes the copy in the cloud.</p>
+<p>Unless you use Family Sharing, photos are not uploaded by default and stay on your phone. From version 1.5, if you have putdot Plus, the app first asks whether you want photos backed up too. Only after you agree are item photos and receipt photos uploaded to the same cloud. You can switch photo backup off again at any time under Account.</p>
+<p>Only someone signed in to your account can get the backup. You can turn backup off at any time under Account, which also deletes the copy in the cloud, including photos.</p>
 <h2>Deleting your account</h2>
 <p>You can delete your account at any time in My Home → Settings → Account → Delete account. Your account, email address, the name provided by Google, and the cloud data only you use (backup, items and photos) are deleted. A home that family members still use stays with them. To remove your own phone from it, first leave the home in Family Sharing. If you signed in with Apple, you can also stop the app from using Sign in with Apple in iPhone Settings → Apple Account → Sign-In &amp; Security → Sign in with Apple.</p>
 <h2>When you use Family Sharing</h2>
 <p>So that members of the same home see the same data, the following is stored in our cloud database (Supabase, on servers in Japan):</p>
 <ul>
-<li>The names, places, notes and photos of the items you log</li>
+<li>The names, places, notes and photos of the items you log. From version 1.5, this also includes the value, purchase date, warranty date and receipt photo you add</li>
 <li>The names of rooms and cabinets</li>
 <li>The name you enter for yourself in Family Sharing (for example “Dad”)</li>
 <li>A randomly generated device code, used to know which home this phone belongs to</li>
 </ul>
 <p>Only members of the same home can see this data, and it is used only for syncing. To stop people from guessing invite codes, the server briefly records the IP address of the connection. It is used only to limit the number of attempts.</p>
 <h2>putdot Plus subscription (optional)</h2>
-<p>The free version holds up to 50 items. A putdot Plus subscription (renews monthly) removes the limit and lets you create a shared home. Apple or Google handles the payment. We never receive your card or payment details.</p>
+<p>The free version holds up to 50 items. A putdot Plus subscription (renews monthly) removes the limit and lets you create a shared home. From version 1.5, it also lets you back up photos and export your item list. Apple or Google handles the payment. We never receive your card or payment details.</p>
 <p>We use RevenueCat to check the status of subscriptions. RevenueCat receives only a randomly generated anonymous code and the purchase record from Apple or Google. If you subscribe and are part of a shared home, the cloud stores the date Plus ends for that home and this anonymous code, so your family’s phones can use Plus too. For how RevenueCat handles data, see the <a href="https://www.revenuecat.com/privacy">RevenueCat privacy policy</a>.</p>
 <p>You can manage or cancel your subscription at any time in iPhone Settings → Apple Account → Subscriptions, or in Google Play → Payments &amp; subscriptions.</p>
+<h2>Error reports</h2>
+<p>From version 1.5, when something in the app’s code fails, the app automatically sends the following to our cloud (Supabase, on servers in Japan) so we can find and fix the problem: the error message, the line of code where it happened, the app version, and whether the phone is an iPhone or Android.</p>
+<p>A report does not contain your account, device code, items, photos or location. Text in quotation marks, email addresses and long codes in the message are masked before it is sent. The same error is only counted, at most 5 reports are sent each time the app is opened, and reports are deleted after 90 days. To limit the number of reports, the server briefly records the IP address of the connection and deletes it after one day.</p>
 <h2>What we do not do</h2>
 <ul>
 <li>We do not collect phone numbers. We collect your email address only if you choose to sign in, and your name only if you sign in with Google and Google provides it.</li>
-<li>We do not track you, show ads or use analytics tools.</li>
+<li>We do not track you, show ads, or use advertising or behavior analytics tools. The app reports errors only when its code fails (see the section above).</li>
 <li>We do not sell your data to anyone. Apart from the service providers named above (Supabase and RevenueCat), we do not share it with other third parties.</li>
 </ul>
 <h2>Deleting data</h2>
-<p>Items you delete in the app are also deleted from the cloud. You can leave a shared home at any time in Family Sharing. When the last member leaves, all data about that home is deleted from the cloud. Deleting your account deletes your email address, your name (if there is one), your account data and the cloud data only you use. If you need help deleting data, write to <a href="mailto:sam890823@gmail.com">sam890823@gmail.com</a>.</p>
+<p>Items you delete in the app are also deleted from the cloud. You can leave a shared home at any time in Family Sharing. When the last member leaves, all data about that home is deleted from the cloud. Deleting your account deletes your email address, your name (if there is one), your account data and the cloud data only you use. So that data can be recovered if the database fails, we make a daily backup of the cloud database, kept in a private space in the same cloud for 14 days. Data you delete disappears from these backups within 14 days. If you need help deleting data, write to <a href="mailto:sam890823@gmail.com">sam890823@gmail.com</a>.</p>
 <h2>Children</h2>
 <p>The app is suitable for all ages. We do not knowingly collect personal data from children.</p>
 <h2>Changes to this policy</h2>
